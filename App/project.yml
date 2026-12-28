@@ -1,0 +1,57 @@
+name: iPhoneGuardian
+options:
+  bundleIdPrefix: com.iphoneguardian
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.4"
+
+packages:
+  GuardianKit:
+    path: ../Packages/GuardianKit
+
+targets:
+  iPhoneGuardian:
+    type: application
+    platform: iOS
+    sources:
+      - path: iPhoneGuardian
+    dependencies:
+      - package: GuardianKit
+        product: GuardianCore
+      - package: GuardianKit
+        product: PerformanceMonitor
+      - package: GuardianKit
+        product: NetworkShield
+      - package: GuardianKit
+        product: IntegrityChecker
+      - package: GuardianKit
+        product: PrivacyAudit
+      - package: GuardianKit
+        product: GuardianUI
+      - target: PacketTunnelExtension
+        embed: true
+    entitlements:
+      path: iPhoneGuardian/iPhoneGuardian.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.iphoneguardian.app
+        INFOPLIST_FILE: iPhoneGuardian/Info.plist
+        SWIFT_VERSION: "5.10"
+
+  PacketTunnelExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: PacketTunnelExtension
+    dependencies:
+      - package: GuardianKit
+        product: GuardianCore
+      - package: GuardianKit
+        product: NetworkShield
+    entitlements:
+      path: PacketTunnelExtension/PacketTunnelExtension.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.iphoneguardian.app.PacketTunnelExtension
+        INFOPLIST_FILE: PacketTunnelExtension/Info.plist
+        SWIFT_VERSION: "5.10"

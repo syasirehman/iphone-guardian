@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  companion-forensics-tests:
+    name: Companion Forensics CLI (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run companion unit tests
+        working-directory: companion
+        run: python3 -m unittest discover -s tests -v
+
+  swift-package-tests:
+    name: GuardianKit Swift Package (macOS)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Swift package tests
+        working-directory: Packages/GuardianKit
+        run: swift test
